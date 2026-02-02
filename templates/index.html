@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            text-align: center;
+            padding: 40px;
+        }
+        input {
+            margin: 5px;
+            padding: 8px;
+            width: 90px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        h1 {
+            color: #333;
+        }
+        .note {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💳 Real-Time Fraud Detection System</h1>
+
+    <p class="note">
+        This model uses PCA-transformed transaction features (V1–V28) and Amount.
+        Values are anonymized and represent processed transaction signals.
+    </p>
+
+    <form action="/predict" method="post">
+        {% for i in range(30) %}
+            <input type="number" step="any" name="f{{i}}" placeholder="F{{i+1}}" required>
+        {% endfor %}
+        <br><br>
+        <button type="submit">Predict Transaction</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }} <br>
+            {{ probability_text }}
+        </div>
+    {% endif %}
+
+</body>
+</html>
